@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:#111;font-family:"Noto Sans CJK KR",sans-serif;color:#fff}
+.bg{position:absolute;inset:0;background-size:cover;background-position:{{BGPOS}}}
+.shade{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(8,8,8,.86) 0%,rgba(8,8,8,.55) 38%,rgba(8,8,8,0) 100%)}
+.box{position:absolute;left:58px;right:58px;bottom:{{BOTTOM}}px}
+.label{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:22px;color:rgba(255,255,255,.92)}
+.label b{font-family:"Inter","Noto Sans CJK KR";font-weight:800;letter-spacing:-.01em;font-size:23px}
+.label i{width:1px;height:20px;background:rgba(255,255,255,.75)}
+.label em{font-family:"Cardo",serif;font-style:italic;font-size:25px;letter-spacing:.01em}
+h1{font-weight:500;font-size:{{TSIZE}}px;line-height:1.36;letter-spacing:-.03em;word-break:keep-all}
+h1 em{font-style:normal;color:#FF7A5E}
+.boxed h1{line-height:1.5}
+.boxed h1 span{background:#fff;color:#111;padding:2px 12px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:700}
+.boxed h1 span em{color:#E8462A}
+.cap{margin-top:20px;font-size:23px;line-height:1.55;color:rgba(255,255,255,.78);letter-spacing:-.01em;word-break:keep-all}
+.tag{position:absolute;background:#fff;color:#111;font-size:21px;font-weight:500;padding:5px 12px 6px;letter-spacing:-.02em;white-space:nowrap}
+.mark{position:absolute;top:50px;right:52px;width:64px;opacity:.95}
+</style></head><body class="{{BODYCLASS}}">
+<div class="bg" style="background-image:url('{{IMG}}')"></div>
+<div class="shade"></div>
+{{MARK}}
+{{TAGS}}
+<div class="box">
+  <div class="label"><b>0612</b><i></i><em>{{CAT}}</em></div>
+  <h1>{{TITLE}}</h1>
+  {{CAP}}
+</div>
+</body></html>

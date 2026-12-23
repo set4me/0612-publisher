@@ -1,0 +1,29 @@
+name: 0612 자동 게시
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # 15분마다 확인 (승인 + 예약 시각 지난 게시물만 올림)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 게시
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          PUBLIC_BASE: ${{ secrets.PUBLIC_BASE }}
+        run: python publisher/publish.py
+      - name: 게시 결과 저장
+        if: always()
+        run: |
+          git config user.name "0612-bot"; git config user.email "bot@0612.mag"
+          git add queue/*/result.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "게시 결과 기록" && git push)
